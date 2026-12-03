@@ -25,3 +25,14 @@ Tests (they run `UPDATEDufceloengine.py` itself on a six-bout fixture and check 
 uv run --with pytest --with "pandas<3" pytest -q
 ```
 
+
+## Where the engine scripts' input CSVs come from
+
+Both engine scripts read a CSV that is not in the repo any more. Each is the scraper's output (`ufcstatswebscraper.py` writes `ufcfights.csv`, newest bout first) saved under another name, and each was deleted from the repo once its results were committed:
+
+| Script | Reads | What it was | Get it back |
+|---|---|---|---|
+| `ufceloengine.py` | `ufcfights10_26_24.csv` | the scrape of 26 Oct 2024 (through UFC 308), deleted in 99b431b | `git show 99b431b^:ufcfights10_26_24.csv > ufcfights10_26_24.csv` |
+| `UPDATEDufceloengine.py` | `ufcfights_update.csv` | an earlier scrape (through UFC 306), deleted in 7cb63a3 | `git show 7cb63a3^:ufcfights_update.csv > ufcfights_update.csv` |
+
+For current results, use the newest scrape instead: `data/ufcfights.csv` (through 2025-09-13) has the same columns plus `event_date`, which the engine ignores, so `cp data/ufcfights.csv ufcfights_update.csv` and run `UPDATEDufceloengine.py` (the tests run it the same way on a fixture). `glickoRatings/glickoEloSystem.py` reads `ufcfights.csv` from its own folder, which is in the repo. The scripts write their outputs (`*_elo.csv`) into the folder they are run from.
